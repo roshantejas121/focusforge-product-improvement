@@ -11,8 +11,11 @@ FocusForge is a lightweight productivity application designed to help users mana
 - View a list of existing tasks
 - Mark tasks as completed
 
-### Motivation Mode
-A built-in feature that displays random motivational quotes intended to keep users inspired while working.
+### Productivity Snapshot
+A live dashboard widget that shows task completion progress, identifies the next incomplete task, and provides a focused work-session timer.
+
+### Focus Sprint
+A local 25-minute focus timer that transitions into a five-minute break, with pause and reset controls.
 
 ---
 
@@ -81,21 +84,15 @@ The application should now be running locally.
 
 ## Project Goal
 
-FocusForge is designed to help users stay organized and productive by managing their daily tasks.
-
-The application currently includes a feature called Motivation Mode, which displays motivational quotes in the interface.
+FocusForge is designed to help users stay organized and productive by managing their daily tasks. The dashboard now reinforces that goal with task-based progress feedback and an actionable focus sprint instead of passive motivational quotes.
 
 ---
 
 ## Your Challenge
 
-During a recent product review, the team raised questions about the usefulness of the Motivation Mode feature.
+During a recent product review, the team raised questions about the usefulness of the original Motivation Mode feature. Although motivational quotes sounded helpful, they were passive, refreshed without user intent, and did not help users decide what to do next.
 
-Although the feature was originally introduced to encourage productivity, it is unclear whether displaying motivational quotes actually helps users manage and complete their tasks more effectively.
-
-Your objective is to investigate the current implementation of this feature and evaluate whether it meaningfully contributes to the product's goal.
-
-If the feature does not provide real value, consider how the application could be improved to better support focused and productive work.
+This implementation evaluates that feature and replaces it with a task-based Productivity Snapshot. The redesign connects the sidebar to actual completion data, surfaces the next incomplete task, and gives users a bounded focus session without requiring another API request.
 
 Your solution should integrate with the existing codebase and improve the overall product experience without breaking the current functionality of the application.
 

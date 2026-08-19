@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import AddTask from "../components/AddTask";
 import TaskList from "../components/TaskList";
-import MotivationWidget from "../components/MotivationWidget";
+import ProductivityWidget from "../components/ProductivityWidget";
 import { getTasks } from "../api/taskApi";
 
 export default function Dashboard() {
@@ -16,6 +16,7 @@ export default function Dashboard() {
         console.error("Error fetching tasks:", err);
       }
     };
+
     fetchTasks();
   }, []);
 
@@ -31,20 +32,32 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard">
-      <header>
-        <h1>FocusForge</h1>
-        <p>Stay focused, stay productive.</p>
+      <header className="dashboard-header">
+        <div>
+          <p className="eyebrow">Your focused workspace</p>
+          <h1>FocusForge</h1>
+          <p>Turn a clear plan into meaningful progress.</p>
+        </div>
+        <div className="header-status" aria-label="FocusForge status">
+          <span className="status-dot" />
+          Ready to focus
+        </div>
       </header>
 
       <div className="main-content">
-        <div className="task-section">
-          <h2>Task Manager</h2>
+        <main className="task-section">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Plan and execute</p>
+              <h2>Task manager</h2>
+            </div>
+            <span className="task-count">{tasks.length} total</span>
+          </div>
           <AddTask onTaskAdded={handleTaskAdded} />
           <TaskList tasks={tasks} onTaskUpdated={handleTaskUpdated} />
-        </div>
-
+        </main>
         <aside className="sidebar">
-          <MotivationWidget />
+          <ProductivityWidget tasks={tasks} />
         </aside>
       </div>
     </div>
